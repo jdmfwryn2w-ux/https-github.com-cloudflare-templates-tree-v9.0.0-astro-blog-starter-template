@@ -1,0 +1,32 @@
+---
+import "../styles/global.css";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = "Helioforge — Gaming Foundation Graphics Platform",
+  description = "An open graphics foundation for game makers. Three pillars: the platform, the Respiratory design system, and the Sunflower graphics engine.",
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1326'/%3E%3Cpath d='M16 4 L24 16 L16 28 L8 16 Z' fill='none' stroke='%23ffcf3f' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%2321e6c1'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <Nav />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

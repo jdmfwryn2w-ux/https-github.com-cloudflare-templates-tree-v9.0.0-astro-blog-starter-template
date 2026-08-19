@@ -1,0 +1,82 @@
+---
+import Layout from "../layouts/Layout.astro";
+import BloomStage from "../components/BloomStage.astro";
+---
+<Layout>
+  <section class="section">
+    <div class="wrap">
+      <div class="eyebrow">// Gaming Foundation Graphics Platform</div>
+      <h1 class="title">Forge the future of play.</h1>
+      <p class="lead">
+        <strong>Helioforge</strong> is an open graphics foundation for game makers.
+        Three pillars — the platform hub, the <em>Respiratory</em> design system, and
+        the <em>Sunflower</em> graphics engine — together form a living toolkit for
+        building beautiful, performant game graphics.
+      </p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+        <a class="btn" href="/graphics">Explore graphics</a>
+        <a class="btn btn--ghost" href="/foundation">About the foundation</a>
+        <span class="tag tag--pending" style="align-self:center"><span class="dot"></span> trademarks pending</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <BloomStage height={420} />
+      <p style="color:var(--hx-mute);font-size:13px;margin-top:10px">
+        Live <code>Helioforge Bloom</code> — a phyllotaxis render from the Sunflower engine.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head">
+        <div class="eyebrow">// Three pillars</div>
+        <h2>One foundation, three pillars</h2>
+      </div>
+      <div class="stat-rail">
+        <div class="stat breathe">
+          <div class="stat__num">Platform</div>
+          <div class="stat__label">This hub · Astro</div>
+        </div>
+        <div class="stat breathe" style="animation-delay:-2s">
+          <div class="stat__num">Respiratory</div>
+          <div class="stat__label">Design system</div>
+        </div>
+        <div class="stat breathe" style="animation-delay:-4s">
+          <div class="stat__num">Sunflower</div>
+          <div class="stat__label">Graphics engine</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid2">
+      <div class="panel">
+        <span class="panel__corner tl"></span><span class="panel__corner tr"></span>
+        <span class="panel__corner bl"></span><span class="panel__corner br"></span>
+        <div class="eyebrow">// Mission</div>
+        <h2 style="font-size:1.5rem;margin:6px 0 10px">Open graphics for every game maker</h2>
+        <p class="lead" style="margin:0">
+          The Helioforge Gaming Foundation exists to keep game graphics open, portable,
+          and royalty-free. We publish the engine, the design system, and the standards
+          that bind them — all under permissive terms.
+        </p>
+      </div>
+      <div class="panel">
+        <span class="panel__corner tl"></span><span class="panel__corner tr"></span>
+        <span class="panel__corner bl"></span><span class="panel__corner br"></span>
+        <div class="eyebrow">// Trust &amp; safety</div>
+        <h2 style="font-size:1.5rem;margin:6px 0 10px">Security by default</h2>
+        <p class="lead" style="margin:0 0 14px">
+          Zero runtime dependencies. A published responsible-disclosure policy. And a
+          public trademark registry — every mark is currently <strong>pending</strong>.
+        </p>
+        <a class="btn btn--ghost" href="/security">View security &amp; trademarks</a>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,33 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__col">
+        <h4>Helioforge</h4>
+        <a href="/">Home</a>
+        <a href="/graphics">Graphics</a>
+        <a href="/foundation">Foundation</a>
+        <a href="/security">Security</a>
+      </div>
+      <div class="footer__col">
+        <h4>Pillars</h4>
+        <a href="https://github.com/" >Platform (this site)</a>
+        <span style="color:var(--hx-text-dim);display:block;padding:2px 0">Respiratory — design system</span>
+        <span style="color:var(--hx-text-dim);display:block;padding:2px 0">Sunflower — graphics engine</span>
+      </div>
+      <div class="footer__col">
+        <h4>Legal</h4>
+        <a href="/security#trademarks">Trademarks (pending)</a>
+        <a href="/security#disclosure">Responsible disclosure</a>
+        <a href="/security#license">License (GPL-3.0)</a>
+      </div>
+    </div>
+    <div class="footer__base">
+      <span class="brand__mark" style="width:18px;height:18px;border-radius:5px;background:conic-gradient(from 0deg,var(--hx-sun),var(--hx-ember),var(--hx-plasma),var(--hx-violet),var(--hx-sun));box-shadow:var(--hx-glow-sun)"></span>
+      <span>© {year} Helioforge Gaming Foundation. Forge the future of play.</span>
+      <span class="tag tag--pending" style="margin-left:auto"><span class="dot"></span> trademarks pending</span>
+    </div>
+  </div>
+</footer>

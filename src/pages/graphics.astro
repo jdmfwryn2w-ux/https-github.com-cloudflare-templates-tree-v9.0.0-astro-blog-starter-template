@@ -1,0 +1,153 @@
+---
+import Layout from "../layouts/Layout.astro";
+import BloomStage from "../components/BloomStage.astro";
+
+const features = [
+  {
+    name: "Helioforge Bloom",
+    desc: "A phyllotaxis (golden-angle) particle bloom. The foundation's signature render.",
+    tag: "scene",
+  },
+  {
+    name: "Starfield Grid",
+    desc: "Parallax neon grid + drifting starfield for hero backdrops.",
+    tag: "backdrop",
+  },
+  {
+    name: "HUD Frame",
+    desc: "Composable canvas bezels, corner brackets, and reticles for game UI chrome.",
+    tag: "chrome",
+  },
+  {
+    name: "Sprite Atlas",
+    desc: "Procedurally generates sprite frames and packs them into an SVG atlas.",
+    tag: "asset",
+  },
+];
+---
+<Layout title="Graphics — Helioforge">
+  <section class="section">
+    <div class="wrap">
+      <div class="eyebrow">// Sunflower graphics engine</div>
+      <h1 class="title">Graphics showcase</h1>
+      <p class="lead">
+        Every visual on the Helioforge platform is rendered by the
+        <strong>Sunflower</strong> graphics engine — a zero-dependency,
+        procedural canvas/SVG toolkit. No images shipped; everything is generated.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="panel" style="padding:14px">
+        <span class="panel__corner tl"></span><span class="panel__corner tr"></span>
+        <span class="panel__corner bl"></span><span class="panel__corner br"></span>
+        <BloomStage height={440} seeds={620} scale={7.5} spin={0.05} id="gfx-bloom" />
+        <p style="color:var(--hx-mute);font-size:13px;margin:10px 14px 0">
+          <code>Helioforge Bloom</code> · 620 seeds · golden angle ≈ 137.5°
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid2">
+      <div class="panel" style="padding:14px">
+        <span class="panel__corner tl"></span><span class="panel__corner tr"></span>
+        <span class="panel__corner bl"></span><span class="panel__corner br"></span>
+        <div id="gfx-hud" class="stage" data-hud style="height:280px"></div>
+        <p style="color:var(--hx-mute);font-size:13px;margin:10px 14px 0"><code>HUD Frame</code> + reticle</p>
+      </div>
+      <div class="panel" style="padding:14px">
+        <span class="panel__corner tl"></span><span class="panel__corner tr"></span>
+        <span class="panel__corner bl"></span><span class="panel__corner br"></span>
+        <div id="gfx-atlas" class="stage" style="padding:14px"></div>
+        <p style="color:var(--hx-mute);font-size:13px;margin:10px 14px 0"><code>Sprite Atlas</code> · 12 frames · SVG</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head">
+        <div class="eyebrow">// Engine modules</div>
+        <h2>What the engine ships</h2>
+      </div>
+      <div class="grid2">
+        {features.map((f) => (
+          <div class="panel">
+            <span class="panel__corner tl"></span><span class="panel__corner tr"></span>
+            <span class="panel__corner bl"></span><span class="panel__corner br"></span>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <h3 style="margin:0;font-size:1.1rem">{f.name}</h3>
+              <span class="tag">{f.tag}</span>
+            </div>
+            <p class="lead" style="margin:10px 0 0">{f.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="panel">
+        <span class="panel__corner tl"></span><span class="panel__corner tr"></span>
+        <span class="panel__corner bl"></span><span class="panel__corner br"></span>
+        <div class="eyebrow">// Usage</div>
+        <h2 style="font-size:1.4rem;margin:6px 0 12px">Render a bloom in three lines</h2>
+<pre><code>{`import { bloomScene } from "sunflower/engine/scenes.js";
+
+// pass any host element; it auto-resizes
+bloomScene(document.getElementById("hero"), { seeds: 520 });`}</code></pre>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { drawStarfield, drawHudFrame, makeStars } from "../vendor/sunflower/engine/scenes.js";
+  import { loop, mountCanvas } from "../vendor/sunflower/engine/core.js";
+  import { buildAtlas, renderAtlas } from "../vendor/sunflower/atlas.js";
+
+  // HUD frame scene
+  (function () {
+    const host = document.getElementById("gfx-hud");
+    if (!host) return;
+    const view = mountCanvas(host);
+    let stars = [];
+    function resize() {
+      const r = host.getBoundingClientRect();
+      const scale = window.devicePixelRatio || 1;
+      view.canvas.width = Math.floor(r.width * scale);
+      view.canvas.height = Math.floor(r.height * scale);
+      view.ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      stars = makeStars(r.width, r.height, 40);
+    }
+    resize();
+    new ResizeObserver(resize).observe(host);
+    const anim = loop((dt, t) => {
+      const r = host.getBoundingClientRect();
+      drawStarfield(view.ctx, r.width, r.height, t, stars);
+      drawHudFrame(view.ctx, r.width, r.height, { color: "#21e6c1" });
+      const cx = r.width / 2, cy = r.height / 2;
+      view.ctx.save();
+      view.ctx.strokeStyle = "#ffcf3f";
+      view.ctx.lineWidth = 1.5;
+      view.ctx.beginPath();
+      view.ctx.arc(cx, cy, 9 + 5 * Math.sin(t * 2), 0, Math.PI * 2);
+      view.ctx.stroke();
+      view.ctx.restore();
+    });
+    anim.start();
+  })();
+
+  // Sprite atlas
+  (function () {
+    const host = document.getElementById("gfx-atlas");
+    if (!host) return;
+    const atlas = buildAtlas(12, 64, 4);
+    renderAtlas(host, atlas);
+  })();
+</script>
