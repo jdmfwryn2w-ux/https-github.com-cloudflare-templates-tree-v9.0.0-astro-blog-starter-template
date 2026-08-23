@@ -1,0 +1,52 @@
+---
+// Reusable animated bloom stage powered by the vendored Sunflower engine.
+interface Props {
+  height?: number;
+  seeds?: number;
+  scale?: number;
+  spin?: number;
+  id?: string;
+}
+const {
+  height = 420,
+  seeds = 520,
+  scale = 7,
+  spin = 0.05,
+  id = "bloom",
+} = Astro.props;
+const opts = JSON.stringify({ seeds, scale, spin });
+---
+<div
+  class="stage breathe"
+  id={id}
+  data-bloom
+  data-bloom-opts={opts}
+  style={`height:${height}px`}
+></div>
+
+<script>
+  import { bloomScene } from "../vendor/sunflower/engine/scenes.js";
+
+  const PALETTE = ["#ffcf3f", "#ff7a1a", "#ff2d75", "#21e6c1", "#3aa0ff", "#8b5cff"];
+
+  function init(root) {
+    root.querySelectorAll("[data-bloom]").forEach((el) => {
+      if (el.dataset.bloomInit === "1") return;
+      el.dataset.bloomInit = "1";
+      let opts = {};
+      try {
+        opts = JSON.parse(el.dataset.bloomOpts || "{}");
+      } catch (e) {
+        opts = {};
+      }
+      bloomScene(el, {
+        seeds: opts.seeds ?? 520,
+        scale: opts.scale ?? 7,
+        spin: opts.spin ?? 0.05,
+        palette: PALETTE,
+      });
+    });
+  }
+
+  init(document);
+</script>

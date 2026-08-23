@@ -1,0 +1,147 @@
+---
+import Layout from "../layouts/Layout.astro";
+import registry from "../data/trademarks.json";
+
+const marks = registry.marks;
+const pendingCount = marks.filter((m) => m.status === "pending").length;
+---
+<Layout title="Security & Trademarks — Helioforge">
+  <section class="section">
+    <div class="wrap">
+      <div class="eyebrow">// Trust, safety &amp; intellectual property</div>
+      <h1 class="title">Security &amp; Trademarks</h1>
+      <p class="lead">
+        The Helioforge Gaming Foundation publishes its security policy and its full
+        trademark registry in the open. All foundation trademarks are currently
+        <strong>pending</strong> registration — no mark is a registered trademark (®) yet.
+      </p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+        <a class="btn" href="#trademarks">View trademarks</a>
+        <a class="btn btn--ghost" href="#disclosure">Responsible disclosure</a>
+        <a class="btn btn--ghost" href="#license">License</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="trademarks">
+    <div class="wrap">
+      <div class="stat-rail" style="margin-bottom:24px">
+        <div class="stat"><div class="stat__num">{marks.length}</div><div class="stat__label">Total marks</div></div>
+        <div class="stat"><div class="stat__num">{pendingCount}</div><div class="stat__label">Pending</div></div>
+        <div class="stat"><div class="stat__num">0</div><div class="stat__label">Registered</div></div>
+        <div class="stat"><div class="stat__num">{registry.jurisdiction.split(" ")[0]}</div><div class="stat__label">Jurisdiction</div></div>
+      </div>
+
+      <div class="panel" style="padding:0;overflow:hidden">
+        <span class="panel__corner tl"></span><span class="panel__corner tr"></span>
+        <span class="panel__corner bl"></span><span class="panel__corner br"></span>
+        <div style="padding:var(--hx-space-8) var(--hx-space-8) 0">
+          <div class="eyebrow">// Trademark registry</div>
+          <h2 style="font-size:1.4rem;margin:6px 0 4px">Pending trademarks</h2>
+          <p class="lead" style="margin:0">
+            Source of truth: <code>src/data/trademarks.json</code> (vendored from the
+            Sunflower repository). Last updated <strong>{registry.updated}</strong>.
+          </p>
+        </div>
+        <div style="padding:var(--hx-space-6) 0 0">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Mark</th>
+                <th>Class</th>
+                <th>First use</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {marks.map((m) => (
+                <tr>
+                  <td><code>{m.id}</code></td>
+                  <td>
+                    <strong>{m.mark}</strong>
+                    <span style="display:block;color:var(--hx-mute);font-size:12px">{m.claimant}</span>
+                  </td>
+                  <td style="color:var(--hx-text-dim);max-width:42ch">{m.class}</td>
+                  <td style="white-space:nowrap">{m.firstUse}</td>
+                  <td>
+                    <span class="tag tag--pending"><span class="dot"></span> {m.status}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div style="padding:var(--hx-space-4) var(--hx-space-8) var(--hx-space-8);color:var(--hx-mute);font-size:13px">
+          {registry.notice}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="disclosure">
+    <div class="wrap">
+      <div class="section__head">
+        <div class="eyebrow">// Security</div>
+        <h2>Responsible disclosure policy</h2>
+      </div>
+      <div class="grid2">
+        <div class="panel">
+          <span class="panel__corner tl"></span><span class="panel__corner tr"></span>
+          <span class="panel__corner bl"></span><span class="panel__corner br"></span>
+          <h3 style="margin:0 0 8px;font-size:1.1rem">Report a vulnerability</h3>
+          <p class="lead" style="margin:0 0 14px">
+            Email <a href="mailto:security@helioforge.org">security@helioforge.org</a>
+            with a description and, if possible, a repro. We acknowledge within
+            <strong>72 hours</strong> and aim to ship a fix or mitigation within
+            <strong>14 days</strong> for high-severity issues.
+          </p>
+          <span class="tag tag--ok"><span class="dot"></span> PGP key on request</span>
+        </div>
+        <div class="panel">
+          <span class="panel__corner tl"></span><span class="panel__corner tr"></span>
+          <span class="panel__corner bl"></span><span class="panel__corner br"></span>
+          <h3 style="margin:0 0 8px;font-size:1.1rem">Safe harbor</h3>
+          <p class="lead" style="margin:0 0 14px">
+            Good-faith research into our public artifacts is welcome. Don't access
+            others' data, don't degrade services, and report promptly. We will not
+            pursue legal action for reports that follow this policy.
+          </p>
+          <span class="tag tag--ok"><span class="dot"></span> No bounty yet</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="license">
+    <div class="wrap">
+      <div class="panel">
+        <span class="panel__corner tl"></span><span class="panel__corner tr"></span>
+        <span class="panel__corner bl"></span><span class="panel__corner br"></span>
+        <div class="eyebrow">// Licensing</div>
+        <h2 style="font-size:1.4rem;margin:6px 0 12px">Open source, per pillar</h2>
+        <div class="grid2" style="gap:var(--hx-space-6)">
+          <div>
+            <h3 style="margin:0 0 6px">Platform (this hub)</h3>
+            <p class="lead" style="margin:0">GPL-3.0-or-later.</p>
+          </div>
+          <div>
+            <h3 style="margin:0 0 6px">Respiratory design system</h3>
+            <p class="lead" style="margin:0">MIT.</p>
+          </div>
+          <div>
+            <h3 style="margin:0 0 6px">Sunflower graphics engine</h3>
+            <p class="lead" style="margin:0">Open-source (see repo).</p>
+          </div>
+          <div>
+            <h3 style="margin:0 0 6px">Trademarks</h3>
+            <p class="lead" style="margin:0">
+              The <em>marks</em> are not licensed as open source — they are
+              <strong>pending</strong> and governed by the registry above.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

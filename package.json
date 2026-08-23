@@ -1,0 +1,22 @@
+{
+  "name": "helioforge-platform",
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Helioforge Gaming Foundation Graphics Platform — the foundation hub.",
+  "license": "GPL-3.0-or-later",
+  "author": "Helioforge Gaming Foundation",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "serve:dist": "npx --yes serve dist"
+  },
+  "dependencies": {
+    "astro": "^5.13.0"
+  },
+  "allowScripts": {
+    "esbuild": true,
+    "sharp": true
+  }
+}

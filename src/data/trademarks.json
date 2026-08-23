@@ -1,0 +1,62 @@
+{
+  "foundation": "Helioforge Gaming Foundation",
+  "updated": "2026-08-19",
+  "jurisdiction": "United States Patent and Trademark Office (USPTO)",
+  "notice": "All trademarks listed below are currently PENDING registration. They are claimed in good faith by the Helioforge Gaming Foundation and may not be used without express written permission. No mark here is a registered trademark (®) yet; all are pending (™ pending).",
+  "marks": [
+    {
+      "id": "TM-001",
+      "mark": "Helioforge",
+      "claimant": "Helioforge Gaming Foundation",
+      "class": "9 — downloadable graphics software; game development engines; graphics rendering software",
+      "firstUse": "2026-08-19",
+      "status": "pending",
+      "filing": null
+    },
+    {
+      "id": "TM-002",
+      "mark": "Helioforge Gaming Foundation",
+      "claimant": "Helioforge Gaming Foundation",
+      "class": "41 — educational and entertainment services; organizing a foundation for game graphics standards",
+      "firstUse": "2026-08-19",
+      "status": "pending",
+      "filing": null
+    },
+    {
+      "id": "TM-003",
+      "mark": "Sunflower Graphics Engine",
+      "claimant": "Helioforge Gaming Foundation",
+      "class": "9 — procedural graphics generation software",
+      "firstUse": "2026-08-19",
+      "status": "pending",
+      "filing": null
+    },
+    {
+      "id": "TM-004",
+      "mark": "Respiratory Design System",
+      "claimant": "Helioforge Gaming Foundation",
+      "class": "9 — user interface design system; downloadable UI component libraries",
+      "firstUse": "2026-08-19",
+      "status": "pending",
+      "filing": null
+    },
+    {
+      "id": "TM-005",
+      "mark": "Forge the future of play.",
+      "claimant": "Helioforge Gaming Foundation",
+      "class": "35 — advertising and slogan; promotional tagline",
+      "firstUse": "2026-08-19",
+      "status": "pending",
+      "filing": null
+    },
+    {
+      "id": "TM-006",
+      "mark": "Helioforge Bloom",
+      "claimant": "Helioforge Gaming Foundation",
+      "class": "9 — procedural graphics algorithm and associated visual mark",
+      "firstUse": "2026-08-19",
+      "status": "pending",
+      "filing": null
+    }
+  ]
+}

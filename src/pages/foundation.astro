@@ -1,0 +1,113 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const pillars = [
+  {
+    name: "Platform Hub",
+    repo: "astro-blog-starter-template",
+    role: "The website and foundation hub. Built with Astro; static output; deploys anywhere.",
+    tech: "Astro",
+  },
+  {
+    name: "Respiratory Design System",
+    repo: "ux-respiratory",
+    role: "The living, breathing gaming UI kit. Zero-dependency CSS + JS components.",
+    tech: "CSS · JS",
+  },
+  {
+    name: "Sunflower Graphics Engine",
+    repo: "sunflower",
+    role: "Procedural canvas/SVG graphics: blooms, starfields, HUD frames, sprite atlases.",
+    tech: "Canvas · SVG",
+  },
+];
+
+const principles = [
+  ["Open by default", "Everything is published in source form under permissive terms. No black boxes."],
+  ["Royalty-free", "The engine and design system carry no runtime royalties. Ship them in your game."],
+  ["Portable", "Zero runtime dependencies. Runs in any modern browser; embeds in any stack."],
+  ["Secure by default", "No third-party scripts, no telemetry, a published disclosure policy."],
+];
+---
+<Layout title="Foundation — Helioforge">
+  <section class="section">
+    <div class="wrap">
+      <div class="eyebrow">// About the foundation</div>
+      <h1 class="title">The Helioforge Gaming Foundation</h1>
+      <p class="lead">
+        We are a foundation chartered to keep game graphics open, portable, and
+        royalty-free. We publish three pillars and the standards that bind them —
+        and we steward their trademarks (currently <strong>pending</strong> registration).
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="stat-rail">
+        <div class="stat"><div class="stat__num">3</div><div class="stat__label">Pillars</div></div>
+        <div class="stat"><div class="stat__num">0</div><div class="stat__label">Runtime deps</div></div>
+        <div class="stat"><div class="stat__num">6</div><div class="stat__label">Pending marks</div></div>
+        <div class="stat"><div class="stat__num">2026</div><div class="stat__label">Founded</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head">
+        <div class="eyebrow">// Pillars</div>
+        <h2>The three pillars</h2>
+      </div>
+      <div class="grid2">
+        {pillars.map((p) => (
+          <div class="panel">
+            <span class="panel__corner tl"></span><span class="panel__corner tr"></span>
+            <span class="panel__corner bl"></span><span class="panel__corner br"></span>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <h3 style="margin:0;font-size:1.15rem">{p.name}</h3>
+              <span class="tag tag--ok">{p.tech}</span>
+            </div>
+            <p class="lead" style="margin:10px 0 12px">{p.role}</p>
+            <code class="tag">{p.repo}</code>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head">
+        <div class="eyebrow">// Principles</div>
+        <h2>What the foundation stands for</h2>
+      </div>
+      <div class="grid2">
+        {principles.map(([title, body]) => (
+          <div class="panel">
+            <span class="panel__corner tl"></span><span class="panel__corner tr"></span>
+            <span class="panel__corner bl"></span><span class="panel__corner br"></span>
+            <h3 style="margin:0 0 6px;font-size:1.1rem">{title}</h3>
+            <p class="lead" style="margin:0">{body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="panel">
+        <span class="panel__corner tl"></span><span class="panel__corner tr"></span>
+        <span class="panel__corner bl"></span><span class="panel__corner br"></span>
+        <div class="eyebrow">// Governance</div>
+        <h2 style="font-size:1.4rem;margin:6px 0 12px">A living foundation</h2>
+        <p class="lead" style="margin:0">
+          The foundation is governed in the open. Trademark stewardship, security policy,
+          and the graphics standard all live in this repository group. The trademark
+          registry is the single source of truth and is <a href="/security#trademarks">published on the Security page</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>
